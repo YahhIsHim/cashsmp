@@ -1,0 +1,59 @@
+# Port the website runs on. Put nginx/Caddy in front of it for smp.cash (see README),
+# or set this to 80 if you want it directly on port 80.
+port: 8080
+
+# Where the CashSMP plugin keeps its player files (relative to the plugins folder).
+# Money is read from the "balance" value in each file, matched by the "name" value.
+money-data-folder: "CashSMP/playerdata"
+
+# Changed by /startcashwebsite and /stopcashwebsite. Don't need to edit by hand.
+started: false
+
+# Changed by /stopleaderboard and /showleaderboard. When true the website shows the finale screen and sends no data.
+hidden: false
+
+# Roster. Tier letters: S A B C D F
+# "Template" can still be used as a placeholder for an empty slot (always £0).
+teams:
+  jokers:
+    S: Spabo
+    A: TPKB
+    B: lazycraft_
+    C: CoockieBell
+    D: Envixity1_
+    F: duckifyyy
+  spades:
+    S: Lowifart
+    A: Vortecz
+    B: lurkyx
+    C: Saimniiekss
+    D: Caveminerguy
+    F: ItzcallmeJ
+  clubs:
+    S: EthanGobies
+    A: AquaCm_
+    B: misaryx
+    C: Afixity
+    D: kneeguar
+    F: bridgegungun
+  diamonds:
+    S: Cyrllix
+    A: papier_boi
+    B: nytetrix
+    C: ItsMyMuffin
+    D: JeyZ_2
+    F: M1RR0R5040
+  aces:
+    S: _Solvyr
+    A: rexykawaii
+    B: itstictoc
+    C: bxlk
+    D: G0ATEDMc
+    F: Imran1123
+  hearts:
+    S: MiniPraxx
+    A: veverita24
+    B: YahhRamiii
+    C: Vouwel
+    D: bxnie_
+    F: xsiris

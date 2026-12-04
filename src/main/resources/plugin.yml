@@ -1,0 +1,28 @@
+name: CashSMPWebsite
+version: 1.0.0
+main: cash.smp.CashSmpPlugin
+api-version: "1.21"
+softdepend: [CashSMP]
+loadbefore: []
+description: Live website for Cash SMP
+commands:
+  startcashwebsite:
+    description: Starts Season 1 on the Cash SMP website
+    usage: /startcashwebsite
+    permission: cashsmp.admin
+  stopcashwebsite:
+    description: Sets the website back to "Season 1 Coming Soon"
+    usage: /stopcashwebsite
+    permission: cashsmp.admin
+  stopleaderboard:
+    description: Hides the leaderboard and shows the Finale screen
+    usage: /stopleaderboard
+    permission: cashsmp.admin
+  showleaderboard:
+    description: Shows the leaderboard again
+    usage: /showleaderboard
+    permission: cashsmp.admin
+permissions:
+  cashsmp.admin:
+    description: Control the Cash SMP website
+    default: op

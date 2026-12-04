@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASH SMP</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rubik:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--gold:#ffd92e;--card:#2a2a2a;--line:#444}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;font-family:'Space Mono',monospace;min-height:100vh}
+body{display:flex}
+/* sidebar */
+nav{position:fixed;left:0;top:0;bottom:0;width:96px;background:linear-gradient(#050505,#051a0a 60%,#0a3a1a);border-right:1px solid #1d6b34;display:flex;flex-direction:column;align-items:center;z-index:10}
+nav img.logo{width:50px;height:50px;margin-top:18px;object-fit:contain}
+nav .links{margin:auto 0;display:flex;flex-direction:column;gap:34px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.5px;padding:6px 8px;border-radius:6px;opacity:.85;cursor:pointer}
+nav a:hover,nav a.active{opacity:1;color:var(--gold)}
+nav .spacer{height:70px}
+main{margin-left:96px;flex:1;min-height:100vh}
+.page{display:none}.page.show{display:block}
+/* home */
+#home{min-height:100vh;background:#000;position:relative;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#home.show{display:flex}
+#home img.hero{width:min(380px,70vw);filter:drop-shadow(0 0 40px rgba(0,200,60,.35))}
+#home h1{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(48px,9vw,110px);letter-spacing:2px;margin-top:10px;text-shadow:0 5px 0 #0a5a1f}
+#home .tag{font-family:'Rubik',sans-serif;font-weight:800;color:var(--gold);font-size:clamp(16px,2.4vw,26px);margin:8px 0 34px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;letter-spacing:1px;padding:16px 34px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 0 18px rgba(255,217,46,.45)}
+.btn:hover{transform:translateY(-2px)}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* events */
+#events{padding:34px 40px 80px;max-width:1360px;margin:0 auto}
+#events h1{font-family:'Rubik',sans-serif;font-weight:900;font-size:40px;text-align:center;margin-bottom:34px}
+h2{font-family:'Space Mono',monospace;font-weight:700;color:var(--gold);font-size:22px;margin-bottom:16px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.panel{background:linear-gradient(#3a3a3a,#262626);border:1px solid #666;border-radius:14px;overflow:hidden}
+.overview{text-align:center}
+.overview .head{padding:26px 20px 22px}
+.trophy{width:48px;height:48px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px}
+.status{font-size:12px;letter-spacing:1px;color:#8e8;text-decoration:underline;font-weight:700}
+.status.live{color:#6f6}
+.overview .big{font-family:'Rubik',sans-serif;font-weight:800;font-size:28px;margin:8px 0}
+.overview .sub{color:#ccc;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #444}
+.cols>div{padding:14px 20px;text-align:left}
+.cols>div+div{border-left:1px solid #444}
+.cols h4{font-size:10px;letter-spacing:1.5px;color:#999;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:5px 0}
+.row .n{color:#888;width:12px;font-weight:400;font-size:11px}
+.row img{width:22px;height:22px;image-rendering:pixelated;border-radius:3px}
+.row .v{margin-left:auto}
+.teams{padding:16px;display:flex;flex-direction:column;gap:12px}
+.team{display:flex;align-items:center;height:56px;border-radius:30px;padding:0 6px 0 22px;font-weight:700;font-size:18px;position:relative;overflow:hidden}
+.team .rk{width:32px;opacity:.9}
+.team .amt{margin-left:auto;background:rgba(0,0,0,.35);padding:7px 14px;border-radius:20px;font-size:14px}
+.team::after{content:"";position:absolute;right:0;top:0;bottom:0;width:48px;background:var(--c2);z-index:0}
+.team .amt{position:relative;z-index:1;margin-right:6px}
+#finale{display:none}
+#events.finale>*:not(#finale){display:none}
+#events.finale #finale{display:flex;min-height:80vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#finale .fbig{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(34px,6vw,72px);text-shadow:0 4px 0 #0a5a1f}
+#finale .fsub{font-family:'Rubik',sans-serif;font-weight:800;font-size:clamp(18px,2.6vw,30px);color:var(--gold)}
+.board{margin-top:34px}
+.lb{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:14px}
+@media(max-width:1100px){.lb{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#aaa;font-size:11px;letter-spacing:1px;text-align:right;padding:8px 10px;font-weight:400}
+th:nth-child(1),th:nth-child(2){text-align:left}
+td{padding:8px 10px;text-align:right;font-weight:700;color:#ddd;border-bottom:1px solid rgba(255,255,255,.04)}
+td:nth-child(1){text-align:left;border-left:4px solid var(--tc);color:#fff;width:40px}
+td:nth-child(2){text-align:left;color:#fff}
+tr:nth-child(odd) td{background:rgba(255,255,255,.04)}
+.pl{display:flex;align-items:center;gap:8px}
+.pl img{width:24px;height:24px;image-rendering:pixelated;border-radius:3px}
+.ph{width:24px;height:24px;border-radius:3px;background:#1d6b34;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tier{width:20px;height:20px;border-radius:50%;font-size:11px;display:inline-flex;align-items:center;justify-content:center;color:#111;font-weight:900}
+.t-S{background:#ffd92e}.t-A{background:#a855f7;color:#fff}.t-B{background:#3b82f6;color:#fff}.t-C{background:#22c55e}.t-D{background:#f97316}.t-F{background:#cbd5e1}
+.money{background:#111;border:1px solid #444;border-radius:20px;padding:3px 10px}
+</style>
+</head>
+<body>
+<nav>
+  <img class="logo" src="logo.png" alt="Cash SMP">
+  <div class="links">
+    <a data-go="home">HOME</a>
+    <a data-go="events">EVENTS</a>
+  </div>
+  <div class="spacer"></div>
+</nav>
+
+<main>
+  <section id="home" class="page">
+    <img class="hero" src="logo.png" alt="Cash SMP logo">
+    <h1>CASH SMP</h1>
+    <div class="tag">- THE HOME OF CASH -</div>
+    <a class="btn" data-go="events"><span class="dot"></span> LIVE LEADERBOARD</a>
+  </section>
+
+  <section id="events" class="page">
+    <div id="finale"><div class="fbig">Cash SMP Finale Has Started</div><div class="fsub">Good Luck No More Peaking</div></div>
+    <h1>Cash SMP Season 1</h1>
+    <div class="top">
+      <div>
+        <h2>Event Overview</h2>
+        <div class="panel overview">
+          <div class="head">
+            <div class="trophy">🏆</div>
+            <div class="status" id="status">SEASON 1</div>
+            <div class="big" id="bigStatus">Season 1 Coming Soon</div>
+            <div class="sub" id="sub">Stay tuned!</div>
+          </div>
+          <div class="cols">
+            <div><h4>TOP KILLS</h4><div id="topKills"></div></div>
+            <div><h4>MOST PLAYED</h4><div id="topPlayed"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>Team Leaderboard</h2>
+        <div class="panel teams" id="teams"></div>
+      </div>
+    </div>
+    <div class="board">
+      <h2>Player Leaderboard</h2>
+      <div class="panel lb" id="lb"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Fallback data (used if the plugin API is not reachable). All stats start at 0. */
+const TEAMS = {
+  hearts:  {name:"Black Bulls",    c1:"#0d0d0d", c2:"#4a4a4a", tc:"#000000"},
+  diamonds:{name:"Aqua Aces",      c1:"#0a5a6a", c2:"#00e5ff", tc:"#00e5ff"},
+  spades:  {name:"Golden Dawn",    c1:"#7a4a08", c2:"#ffc107", tc:"#ffc107"},
+  aces:    {name:"Silver Eagles",  c1:"#5a5f66", c2:"#c9ced6", tc:"#f4f7fb"},
+  jokers:  {name:"Crimson Lions",  c1:"#7a0a1e", c2:"#dc143c", tc:"#dc143c"},
+  clubs:   {name:"Green Mantis",   c1:"#0d5a2b", c2:"#00d25b", tc:"#00d25b"}
+};
+const ROSTER = {
+  jokers   :{S:"Spabo",A:"TPKB",B:"lazycraft_",C:"CoockieBell",D:"Envixity1_",F:"duckifyyy"},
+  spades   :{S:"Lowifart",A:"Vortecz",B:"lurkyx",C:"Saimniiekss",D:"Caveminerguy",F:"ItzcallmeJ"},
+  clubs    :{S:"EthanGobies",A:"AquaCm_",B:"misaryx",C:"Afixity",D:"kneeguar",F:"bridgegungun"},
+  diamonds :{S:"Cyrllix",A:"papier_boi",B:"nytetrix",C:"ItsMyMuffin",D:"JeyZ_2",F:"M1RR0R5040"},
+  aces     :{S:"_Solvyr",A:"rexykawaii",B:"itstictoc",C:"bxlk",D:"G0ATEDMc",F:"Imran1123"},
+  hearts   :{S:"MiniPraxx",A:"veverita24",B:"YahhRamiii",C:"Vouwel",D:"bxnie_",F:"xsiris"}
+};
+function fallback(){
+  const players=[];
+  for(const t in ROSTER)for(const tier in ROSTER[t])players.push({name:ROSTER[t][tier],team:t,tier,kills:0,deaths:0,playtime:0,money:0});
+  const teams={};for(const t in TEAMS)teams[t]=0;
+  return {started:false,hidden:false,teams,players};
+}
+
+/* Where the plugin's data lives. Leave empty when the site is served by the plugin itself.
+   If the site is hosted elsewhere (e.g. Netlify), put your plugin's address here, e.g. "https://cashsmp.duckdns.org" */
+const API_BASE="";
+const $=s=>document.querySelector(s);
+const head=n=>`https://mc-heads.net/avatar/${encodeURIComponent(n)}/32`;
+const av=n=>n==='Template'?`<span class="ph">T</span>`:`<img src="heads/${encodeURIComponent(n)}.png" alt="${n.replace(/^_/,'')[0].toUpperCase()}" onerror="this.onerror=function(){ph(this)};this.src='${head(n)}'">`;
+function ph(i){const s=document.createElement('span');s.className='ph';s.textContent=i.alt;i.replaceWith(s)}
+const fmtTime=m=>{const h=Math.floor(m/60);return h>=24?`${Math.floor(h/24)}d ${h%24}h`:`${h}h`};
+
+function render(d){
+  $('#events').classList.toggle('finale',!!d.hidden);
+  if(d.hidden)return;
+  /* status */
+  if(d.started){
+    $('#status').textContent='SEASON 1 HAS STARTED';$('#status').classList.add('live');
+    $('#bigStatus').textContent='Season 1 Has Started';$('#sub').textContent='Good luck everyone!';
+  }else{
+    $('#status').textContent='SEASON 1';$('#status').classList.remove('live');
+    $('#bigStatus').textContent='Season 1 Coming Soon';$('#sub').textContent='Stay tuned!';
+  }
+  /* teams */
+  const order=Object.keys(TEAMS).sort((a,b)=>(d.teams[b]||0)-(d.teams[a]||0));
+  $('#teams').innerHTML=order.map((k,i)=>{const t=TEAMS[k];
+    return `<div class="team" style="background:${t.c1};--c2:${t.c2}"><span class="rk">${i+1}</span>${t.name}<span class="amt">£${Math.round(d.teams[k]||0)}</span></div>`}).join('');
+  /* top lists */
+  const mini=(arr,fn)=>arr.slice(0,5).map((p,i)=>`<div class="row"><span class="n">${i+1}</span>${av(p.name)}<span>${p.name}</span><span class="v">${fn(p)}</span></div>`).join('');
+  $('#topKills').innerHTML=mini(d.players.filter(p=>p.name!=='Template').sort((a,b)=>b.kills-a.kills),p=>p.kills);
+  $('#topPlayed').innerHTML=mini(d.players.filter(p=>p.name!=='Template').sort((a,b)=>b.playtime-a.playtime),p=>fmtTime(p.playtime));
+  /* players */
+  const sorted=[...d.players].sort((a,b)=>b.money-a.money);
+  const half=Math.ceil(sorted.length/2);
+  const tbl=(arr,off)=>`<table><thead><tr><th>#</th><th>PLAYER</th><th>KILLS</th><th>DEATHS</th><th>PLAYTIME</th><th>MONEY ↓</th></tr></thead><tbody>`+
+    arr.map((p,i)=>`<tr style="--tc:${TEAMS[p.team].tc}"><td>${off+i+1}</td><td><div class="pl">${av(p.name)}<span>${p.name}</span><span class="tier t-${p.tier}">${p.tier}</span></div></td><td>${p.kills}</td><td>${p.deaths}</td><td>${fmtTime(p.playtime)}</td><td><span class="money">£${Math.round(p.money)}</span></td></tr>`).join('')+`</tbody></table>`;
+  $('#lb').innerHTML=tbl(sorted.slice(0,half),0)+tbl(sorted.slice(half),half);
+}
+
+async function refresh(){
+  try{
+    const r=await fetch((API_BASE?API_BASE.replace(/\/$/,'')+'/':'')+'api/state',{cache:'no-store'});
+    if(!r.ok)throw 0;render(await r.json());
+  }catch(e){render(fallback())}
+}
+
+/* routing */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===page));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.go===page));
+  history.replaceState(null,'','#'+page);scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)go(a.dataset.go)});
+go(location.hash==='#events'?'events':'home');
+refresh();setInterval(refresh,5000);
+</script>
+</body>
+</html>
